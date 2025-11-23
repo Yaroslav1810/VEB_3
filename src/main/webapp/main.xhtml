@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <meta http-equiv="Cache-Control" content="no-store"/>
+    <meta http-equiv="Pragma" content="no-cache"/>
+    <meta http-equiv="Expires" content="0"/>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>ЛР: Попадание точки</title>
+
+    <h:outputStylesheet library="css" name="styles.css"/>
+    <h:outputScript library="js" name="app.js" target="body"/>
+</h:head>
+
+<h:body>
+
+    <h:form id="jsonForm">
+        <p:remoteCommand
+                name="refreshPlot"
+                actionListener="#{pointBean.sendHistory}"
+                process="@this"
+                update="@none"
+                oncomplete="handleHistory(args)"/>
+    </h:form>
+
+    <header class="topbar">
+        <div class="container">
+            <h1>Бобровский Ярослав — P3220 — Вариант 23469</h1>
+        </div>
+    </header>
+
+    <main class="container grid">
+
+        <section class="card">
+            <h2>Форма ввода</h2>
+
+            <h:form id="hitForm">
+
+                <div class="row">
+                    <span class="lbl">X:</span>
+
+                    <h:outputText id="xDisplay"
+                                  value="#{pointBean.x != null ? pointBean.x : '—'}"/>
+
+                    <h:panelGroup id="xButtons">
+
+                        <h:commandButton value="-5" action="#{pointBean.setXAction(-5)}">
+                            <f:ajax execute="@this"
+                                    render="xDisplay xButtons xValue"/>
+                        </h:commandButton>
+
+                        <h:commandButton value="-4" action="#{pointBean.setXAction(-4)}">
+                            <f:ajax execute="@this"
+                                    render="xDisplay xButtons xValue"/>
+                        </h:commandButton>
+
+                        <h:commandButton value="-3" action="#{pointBean.setXAction(-3)}">
+                            <f:ajax execute="@this"
+                                    render="xDisplay xButtons xValue"/>
+                        </h:commandButton>
+
+                        <h:commandButton value="-2" action="#{pointBean.setXAction(-2)}">
+                            <f:ajax execute="@this"
+                                    render="xDisplay xButtons xValue"/>
+                        </h:commandButton>
+
+                        <h:commandButton value="-1" action="#{pointBean.setXAction(-1)}">
+                            <f:ajax execute="@this"
+                                    render="xDisplay xButtons xValue"/>
+                        </h:commandButton>
+
+                        <h:commandButton value="0" action="#{pointBean.setXAction(0)}">
+                            <f:ajax execute="@this"
+                                    render="xDisplay xButtons xValue"/>
+                        </h:commandButton>
+
+                        <h:commandButton value="1" action="#{pointBean.setXAction(1)}">
+                            <f:ajax execute="@this"
+                                    render="xDisplay xButtons xValue"/>
+                        </h:commandButton>
+
+                        <h:commandButton value="2" action="#{pointBean.setXAction(2)}">
+                            <f:ajax execute="@this"
+                                    render="xDisplay xButtons xValue"/>
+                        </h:commandButton>
+
+                        <h:commandButton value="3" action="#{pointBean.setXAction(3)}">
+                            <f:ajax execute="@this"
+                                    render="xDisplay xButtons xValue"/>
+                        </h:commandButton>
+
+                        <h:inputHidden id="xValue" value="#{pointBean.x}"/>
+                    </h:panelGroup>
+                </div>
+
+                <div class="row">
+                    <h:outputLabel for="yInput" value="Y:"/>
+                    <h:inputText id="yInput" value="#{pointBean.y}">
+                        <f:validateDoubleRange minimum="-3" maximum="5" validatorMessage="Введите число от -3 до 5"/>
+                    </h:inputText>
+                </div>
+
+                <div class="row">
+                    <span class="lbl">R:</span>
+
+                    <p:selectOneRadio id="rSelect"
+                                      value="#{pointBean.r}"
+                                      layout="grid"
+                                      columns="5"
+                                      styleClass="r-radio"
+                                      unselectable="true">
+
+                        <f:selectItem itemValue="1" itemLabel="1"/>
+                        <f:selectItem itemValue="1.5" itemLabel="1.5"/>
+                        <f:selectItem itemValue="2" itemLabel="2"/>
+                        <f:selectItem itemValue="2.5" itemLabel="2.5"/>
+                        <f:selectItem itemValue="3" itemLabel="3"/>
+
+                        <p:ajax process="@this"
+                                update="@none"
+                                oncomplete="updateR(); refreshPlot();"/>
+                    </p:selectOneRadio>
+                </div>
+
+                <div class="row">
+
+                    <p:commandButton value="Проверить"
+                                     action="#{pointBean.submit}"
+                                     process="@form"
+                                     update=":table_data"
+                                     onstart="return validateFormAll();"
+                                     oncomplete="refreshPlot();"/>
+
+                    <p:commandButton value="Очистить историю"
+                                     action="#{resultsBean.clear}"
+                                     process="@this"
+                                     update=":table_data"
+                                     oncomplete="refreshPlot();"/>
+
+                    <h:commandLink action="go-start" value="На стартовую страницу" styleClass="back-link"/>
+                </div>
+
+                <div id="clientError" style="color:red; font-weight:600; margin-top:10px;"></div>
+            </h:form>
+
+            <h3>Ответ сервера</h3>
+
+            <p:dataTable id="table_data"
+                         value="#{resultsBean.results}"
+                         var="it"
+                         styleClass="history-table">
+
+                <p:column headerText="X">#{it.x}</p:column>
+                <p:column headerText="Y">#{it.y}</p:column>
+                <p:column headerText="R">#{it.r}</p:column>
+                <p:column headerText="Hit">#{it.hit ? 'Да' : 'Нет'}</p:column>
+                <p:column headerText="Time">#{it.creationTime}</p:column>
+
+            </p:dataTable>
+
+        </section>
+
+        <section class="card">
+            <h2>График</h2>
+            <canvas id="plot" width="520" height="520"></canvas>
+        </section>
+
+    </main>
+
+    <h:form id="clickForm" style="display:none;">
+        <h:inputHidden id="cx" value="#{pointBean.x}"/>
+        <h:inputHidden id="cy" value="#{pointBean.y}"/>
+        <h:inputHidden id="cr" value="#{pointBean.r}"/>
+
+        <h:commandButton id="clickSubmit" action="#{pointBean.clickSubmit}">
+            <f:ajax execute="@form"
+                    render="table_data"/>
+        </h:commandButton>
+    </h:form>
+
+</h:body>
+</html>

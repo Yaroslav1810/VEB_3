@@ -18,8 +18,8 @@ public class HitResult implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    private Double x;
+    @Column(precision = 30, scale = 20, nullable = false)
+    private BigDecimal x;
 
     @Column(precision = 30, scale = 20, nullable = false)
     private BigDecimal y;
@@ -37,14 +37,14 @@ public class HitResult implements Serializable {
     @Column(name = "session_id", nullable = false)
     private String sessionId;
 
-    public HitResult(Double x, BigDecimal y, BigDecimal r, boolean hit, String sessionId) {
+    public HitResult(BigDecimal x, BigDecimal y, BigDecimal r, boolean hit, String sessionId) {
         this.x = x; this.y = y; this.r = r; this.hit = hit; this.creationTime = LocalDateTime.now(); this.sessionId = sessionId;
     }
 
     public Long getId() {
         return id;
     }
-    public Double getX() { return x; }
+    public BigDecimal getX() { return x; }
     public BigDecimal getY() { return y; }
     public BigDecimal getR() { return r; }
     public boolean getHit() { return hit; }
@@ -54,7 +54,7 @@ public class HitResult implements Serializable {
         return sessionId;
     }
 
-    public void setX(Double x) {
+    public void setX(BigDecimal x) {
         this.x = x;
     }
 

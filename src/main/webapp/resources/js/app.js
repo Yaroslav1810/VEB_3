@@ -19,6 +19,8 @@ function clearClientError() {
 function validateFormAll() {
     clearClientError();
 
+    updateR();
+
     const x = document.getElementById("hitForm:xValue").value;
 
     let yRaw = document.getElementById("hitForm:yInput").value;
@@ -43,7 +45,6 @@ function validateFormAll() {
 
     return true;
 }
-
 
 
 function validateR() {

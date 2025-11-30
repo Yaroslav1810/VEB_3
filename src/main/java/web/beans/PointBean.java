@@ -23,7 +23,7 @@ import com.google.gson.JsonDeserializer;
 @ViewScoped
 public class PointBean implements Serializable {
 
-    private Double x;
+    private BigDecimal x;
     private BigDecimal y;
     private BigDecimal r;
 
@@ -43,7 +43,7 @@ public class PointBean implements Serializable {
         this.hitService = hitService;
     }
 
-    public Double getX() {
+    public BigDecimal getX() {
         return x;
     }
 
@@ -51,11 +51,11 @@ public class PointBean implements Serializable {
     public BigDecimal getR() { return r; }
     public ResultsBean getResultsBean() { return resultsBean; }
 
-    public void setX(Double x) { this.x = x; }
+    public void setX(BigDecimal x) { this.x = x; }
     public void setY(BigDecimal y) { this.y = y; }
     public void setR(BigDecimal r) { this.r = r; }
 
-    public void setXAction(double x) {
+    public void setXAction(BigDecimal x) {
         this.x = x;
     }
 
@@ -79,11 +79,11 @@ public class PointBean implements Serializable {
         PrimeFaces.current().executeScript("refreshPlot();");
     }
 
-    public boolean checkHit(Double x, BigDecimal y, BigDecimal r) {
+    public boolean checkHit(BigDecimal x, BigDecimal y, BigDecimal r) {
         if (x == null || y == null || r == null) return false;
         if (r.compareTo(BigDecimal.ZERO) <= 0) return false;
 
-        BigDecimal xn = BigDecimal.valueOf(x).divide(r, SCALE, RoundingMode.HALF_UP);
+        BigDecimal xn = x.divide(r, SCALE, RoundingMode.HALF_UP);
         BigDecimal yn = y.divide(r, SCALE, RoundingMode.HALF_UP);
 
         if (xn.compareTo(new BigDecimal("-0.5")) < 0) return false;

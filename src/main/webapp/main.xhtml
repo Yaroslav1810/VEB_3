@@ -44,8 +44,14 @@
                 <div class="row">
                     <span class="lbl">X:</span>
 
-                    <h:outputText id="xDisplay"
-                                  value="#{pointBean.x != null ? pointBean.x : '—'}"/>
+                    <h:panelGroup id="xDisplay">
+                        <h:outputText value="—"
+                                      rendered="#{pointBean.x == null}"/>
+
+                        <h:outputText value="#{pointBean.x}"
+                                      rendered="#{pointBean.x != null}"
+                                      converter="bigDecimalConverter"/>
+                    </h:panelGroup>
 
                     <h:panelGroup id="xButtons">
 
@@ -94,13 +100,16 @@
                                     render="xDisplay xButtons xValue"/>
                         </h:commandButton>
 
-                        <h:inputHidden id="xValue" value="#{pointBean.x}"/>
+                        <h:inputHidden id="xValue"
+                                       value="#{pointBean.x}"
+                                       converter="bigDecimalConverter"/>
                     </h:panelGroup>
                 </div>
 
+
                 <div class="row">
                     <h:outputLabel for="yInput" value="Y:"/>
-                    <h:inputText id="yInput" value="#{pointBean.y}" converter="bigDecimal">
+                    <h:inputText id="yInput" value="#{pointBean.y}" converter="bigDecimalConverter">
                     </h:inputText>
                 </div>
 
@@ -132,7 +141,7 @@
                                      action="#{pointBean.submit}"
                                      process="@form"
                                      update=":table_data"
-                                     onstart="return validateFormAll();"
+                                     onclick="return validateFormAll();"
                                      oncomplete="refreshPlot();"/>
 
                     <p:commandButton value="Очистить историю"

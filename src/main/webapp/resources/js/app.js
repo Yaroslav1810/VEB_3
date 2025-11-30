@@ -20,7 +20,10 @@ function validateFormAll() {
     clearClientError();
 
     const x = document.getElementById("hitForm:xValue").value;
-    const y = document.getElementById("hitForm:yInput").value;
+
+    let yRaw = document.getElementById("hitForm:yInput").value;
+    let yParsed = yRaw.replace(",", ".");
+
     const r = getSelectedR();
 
     if (!x || x.trim() === "") {
@@ -28,7 +31,7 @@ function validateFormAll() {
         return false;
     }
 
-    if (y.trim() === "" || isNaN(Number(y)) || Number(y) < -3 || Number(y) > 5) {
+    if (yParsed.trim() === "" || isNaN(Number(yParsed)) || Number(yParsed) < -3 || Number(yParsed) > 5) {
         showClientError("Введите Y от -3 до 5");
         return false;
     }
@@ -40,6 +43,7 @@ function validateFormAll() {
 
     return true;
 }
+
 
 
 function validateR() {

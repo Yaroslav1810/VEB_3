@@ -100,8 +100,7 @@
 
                 <div class="row">
                     <h:outputLabel for="yInput" value="Y:"/>
-                    <h:inputText id="yInput" value="#{pointBean.y}">
-                        <f:validateDoubleRange minimum="-3" maximum="5" validatorMessage="Введите число от -3 до 5"/>
+                    <h:inputText id="yInput" value="#{pointBean.y}" converter="bigDecimal">
                     </h:inputText>
                 </div>
 
@@ -141,12 +140,18 @@
                                      process="@this"
                                      update=":table_data"
                                      oncomplete="refreshPlot();"/>
-
-                    <h:commandLink action="go-start" value="На стартовую страницу" styleClass="back-link"/>
                 </div>
+            </h:form>
+                    <h:form id="goStartForm">
+                        <h:commandLink
+                                action="go-start"
+                                value="На стартовую страницу"
+                                styleClass="back-link"/>
+                    </h:form>
+
 
                 <div id="clientError" style="color:red; font-weight:600; margin-top:10px;"></div>
-            </h:form>
+
 
             <h3>Ответ сервера</h3>
 

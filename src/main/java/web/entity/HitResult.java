@@ -5,6 +5,7 @@ package web.entity;
 import javax.persistence.*;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
@@ -18,13 +19,14 @@ public class HitResult implements Serializable {
     private Long id;
 
     @Column(nullable = false)
-    private double x;
+    private Double x;
 
-    @Column(nullable = false)
-    private double y;
+    @Column(precision = 30, scale = 20, nullable = false)
+    private BigDecimal y;
 
-    @Column(nullable = false)
-    private double r;
+    @Column(precision = 30, scale = 20, nullable = false)
+    private BigDecimal r;
+
 
     @Column(nullable = false)
     private boolean hit;
@@ -35,16 +37,16 @@ public class HitResult implements Serializable {
     @Column(name = "session_id", nullable = false)
     private String sessionId;
 
-    public HitResult(double x, double y, double r, boolean hit, String sessionId) {
+    public HitResult(Double x, BigDecimal y, BigDecimal r, boolean hit, String sessionId) {
         this.x = x; this.y = y; this.r = r; this.hit = hit; this.creationTime = LocalDateTime.now(); this.sessionId = sessionId;
     }
 
     public Long getId() {
         return id;
     }
-    public double getX() { return x; }
-    public double getY() { return y; }
-    public double getR() { return r; }
+    public Double getX() { return x; }
+    public BigDecimal getY() { return y; }
+    public BigDecimal getR() { return r; }
     public boolean getHit() { return hit; }
     public LocalDateTime getCreationTime() { return creationTime; }
 
@@ -52,15 +54,15 @@ public class HitResult implements Serializable {
         return sessionId;
     }
 
-    public void setX(double x) {
+    public void setX(Double x) {
         this.x = x;
     }
 
-    public void setY(double y) {
+    public void setY(BigDecimal y) {
         this.y = y;
     }
 
-    public void setR(double r) {
+    public void setR(BigDecimal r) {
         this.r = r;
     }
 

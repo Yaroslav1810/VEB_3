@@ -1,26 +1,32 @@
 <!DOCTYPE html>
-<html lang="ru"
+<html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://xmlns.jcp.org/jsf/html"
       xmlns:f="http://xmlns.jcp.org/jsf/core"
       xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
-      xmlns:p="http://primefaces.org/ui">
+      xmlns:p="http://primefaces.org/ui"
+      lang="ru">
 
 <h:head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ЛР: Попадание точки 2</title>
-    <h:outputStylesheet library="css" name="styles.css" />
+    <meta charset="utf-8"/>
+    <title>ЛР: Попадание точки</title>
+    <h:outputStylesheet library="css" name="styles.css"/>
 </h:head>
+
 <h:body>
     <header class="topbar">
         <div class="container">
             <h1>Бобровский Ярослав — P3220 — Вариант 23469</h1>
         </div>
     </header>
+
     <main class="container grid">
         <section>
-            <h:commandLink value="На основную страницу" action="go-main"/>
+            <h:form id="goMainForm">
+                <h:commandLink value="На основную страницу" action="go-main" />
+            </h:form>
         </section>
+
+
         <section>
             <h1>Интерактивные часы</h1>
             <h:form id="clockForm">
@@ -30,4 +36,5 @@
         </section>
     </main>
 </h:body>
+
 </html>
